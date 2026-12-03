@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fatty Family Rewards</title>
+
+<style>
+
+:root {
+  --color1: #FFFFFF;
+  --color2: #FFFFFF;
+  --color3: #AAAAAA;
+  --color4: #666666;
+  --font1: system-ui;
+  --font2: sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: transparent;
+  color: var(--color1);
+  font-family: var(--font1), var(--font2);
+}
+
+body {
+  padding: 14px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 750;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.balance {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  background: rgba(255,255,255,.12);
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.refresh {
+  width: 39px;
+  height: 39px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255,255,255,.12);
+  color: white;
+  font-size: 20px;
+}
+
+/* WHEEL */
+
+.wheel-heading {
+  text-align: center;
+  font-size: 21px;
+  font-weight: 750;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.wheel-container {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 1 / 1;
+  margin: 22px auto;
+}
+
+.wheel {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform: rotate(0deg);
+  transition:
+    transform 4s cubic-bezier(.12,.65,.08,1);
+}
+
+.pointer {
+  position: absolute;
+  z-index: 3;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 27px;
+  height: 34px;
+  background: white;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    50% 100%
+  );
+}
+
+.wheel-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 19%;
+  height: 19%;
+  border-radius: 50%;
+  background: #171717;
+  border: 3px solid white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .5px;
+}
+
+/* SPIN BUTTON */
+
+.spin-button {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  border: none;
+  background: white;
+  color: #111;
+  padding: 15px;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.spin-description {
+  text-align: center;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 11px;
+  margin: 10px 0 22px;
+}
+
+/* PROBABILITIES */
+
+.odds {
+  margin: 24px auto;
+  max-width: 420px;
+}
+
+.odds-title {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 650;
+  margin-bottom: 14px;
+}
+
+.odds-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 9px;
+  font-size: 11px;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.odds-name {
+  width: 75px;
+}
+
+.odds-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.1);
+  overflow: hidden;
+}
+
+.odds-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: var(--color1);
+}
+
+.odds-value {
+  width: 47px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* POPUP */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(0,0,0,.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.overlay.visible {
+  display: flex;
+}
+
+.popup {
+  width: 100%;
+  max-width: 320px;
+  padding: 24px;
+  border-radius: 25px;
+  background: rgba(35,35,35,.75);
+  border: 1px solid rgba(255,255,255,.15);
+  text-align: center;
+}
+
+.popup-preview {
+  width: 85px;
+  height: 85px;
+  border-radius: 23px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-preview svg {
+  width: 45px;
+  height: 45px;
+}
+
+.popup-title {
+  font-weight: 750;
+  font-size: 21px;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.popup-name {
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 15px;
+  margin-top: 7px;
+}
+
+.popup-description {
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 12px;
+  margin: 10px 0 22px;
+}
+
+.popup-button {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: 0;
+  background: white;
+  color: #111;
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.status {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding: 14px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+
+  <div class="title">Rewards</div>
+
+  <div class="header-right">
+
+    <div class="balance">
+      <span>❄️</span>
+      <span id="balance">—</span>
+    </div>
+
+    <button
+      class="refresh"
+      id="refreshButton"
+      onclick="loadRewards()"
+      aria-label="Refresh rewards"
+    >↻</button>
+
+  </div>
+
+</div>
+
+<div class="wheel-heading">
+  Winter event Wheel
+</div>
+
+<div class="subtitle">
+  
+</div>
+
+<div class="wheel-container">
+
+  <svg
+    class="wheel"
+    id="wheel"
+    viewBox="0 0 400 400"
+  ></svg>
+
+  <div class="pointer"></div>
+
+  <div class="wheel-center">
+    <br>
+  </div>
+
+</div>
+
+<button
+  class="spin-button"
+  id="spinButton"
+  onclick="spinWheel()"
+  disabled
+>Loading...</button>
+
+<div class="spin-description">
+  
+</div>
+
+<div class="odds">
+
+  <div class="odds-title">
+    Reward Chances
+  </div>
+
+  <div id="oddsContent"></div>
+
+</div>
+
+<div class="status" id="status"></div>
+
+<!-- REWARD POPUP -->
+
+<div class="overlay" id="overlay">
+
+  <div class="popup">
+
+    <div
+      class="popup-preview"
+      id="popupPreview"
+    ></div>
+
+    <div
+      class="popup-title"
+      id="popupTitle"
+    >Reward Unlocked!</div>
+
+    <div
+      class="popup-name"
+      id="popupName"
+    ></div>
+
+    <div
+      class="popup-description"
+      id="popupDescription"
+    ></div>
+
+    <button
+      class="popup-button"
+      onclick="closePopup()"
+    >Done</button>
+
+  </div>
+
+</div>
+
+<script>
+
+const genericFonts = [
+  "serif",
+  "sans-serif",
+  "monospace",
+  "cursive",
+  "fantasy",
+  "system-ui",
+  "ui-serif",
+  "ui-sans-serif",
+  "ui-monospace",
+  "ui-rounded",
+  "emoji",
+  "math",
+  "fangsong"
+];
+
+function getHexColor(value, fallback) {
+  if (!value) return fallback;
+  value = value.trim().replace(/^#/, "");
+  if (/^[0-9a-fA-F]{3}$/.test(value)) {
+    value = value.split("").map(c => c + c).join("");
+  }
+  if (/^[0-9a-fA-F]{6}$/.test(value)) {
+    return "#" + value.toUpperCase();
+  }
+  return fallback;
+}
+
+function parseRawFont(value, fallback) {
+  if (!value) return fallback;
+  try {
+    value = decodeURIComponent(value.trim());
+  } catch (e) {
+    return fallback;
+  }
+  if (!value || /[;{}<>]/.test(value)) {
+    return fallback;
+  }
+  return value;
+}
+
+function formatCssFont(rawFont) {
+  if (genericFonts.includes(rawFont.toLowerCase())) {
+    return rawFont;
+  }
+  return '"' + rawFont.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+}
+
+function loadGoogleFontIfNeeded(rawFont) {
+  if (!rawFont || genericFonts.includes(rawFont.toLowerCase())) return;
+  const systemFonts = ["arial", "segoe ui", "helvetica", "times new roman", "verdana", "georgia", "courier new"];
+  if (systemFonts.includes(rawFont.toLowerCase())) return;
+
+  const fontId = "gfont-" + rawFont.toLowerCase().replace(/\s+/g, "-");
+  if (!document.getElementById(fontId)) {
+    const link = document.createElement("link");
+    link.id = fontId;
+    link.rel = "stylesheet";
+    link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(rawFont)}:wght@400;600;700&display=swap`;
+    document.head.appendChild(link);
+  }
+}
+
+function applyURLCustomization() {
+  const parts = window.location.hash.replace(/^#/, "").split("/");
+  const rawFont1 = parseRawFont(parts[4], "system-ui");
+  const rawFont2 = parseRawFont(parts[5], "sans-serif");
+
+  loadGoogleFontIfNeeded(rawFont1);
+  loadGoogleFontIfNeeded(rawFont2);
+
+  const color1 = getHexColor(parts[0], "#FFFFFF");
+  const color2 = getHexColor(parts[1], "#FFFFFF");
+  const color3 = getHexColor(parts[2], "#AAAAAA");
+  const color4 = getHexColor(parts[3], "#666666");
+  const font1 = formatCssFont(rawFont1);
+  const font2 = formatCssFont(rawFont2);
+
+  const root = document.documentElement;
+  root.style.setProperty("--color1", color1);
+  root.style.setProperty("--color2", color2);
+  root.style.setProperty("--color3", color3);
+  root.style.setProperty("--color4", color4);
+  root.style.setProperty("--font1", font1);
+  root.style.setProperty("--font2", font2);
+}
+
+applyURLCustomization();
+window.addEventListener("hashchange", applyURLCustomization);
+
+const REWARDS_API =
+  "https://script.google.com/macros/s/AKfycbz3gsUYmMHN_nswFmOhVGaCyhRfpWTjaaHu39UfmKPqCsMGcAVDQDqKVlGkGVJjpuBJ/exec";
+
+const COLLECTIONS = [
+  {
+    id: 1,
+    name: "Winter",
+    colors: ["#76b9e1", "#325f92"]
+  },
+  {
+    id: 2,
+    name: "Evergreen",
+    colors: ["#36926c", "#16482f"]
+  },
+  {
+    id: 3,
+    name: "Gingerbread",
+    colors: ["#bf8052", "#754727"]
+  },
+  {
+    id: 4,
+    name: "Present",
+    colors: ["#df424e", "#7c172b"]
+  },
+  {
+    id: 5,
+    name: "Candy Cane",
+    colors: ["#ef7b8a", "#af344d"]
+  }
+];
+
+const TYPES = [
+  {
+    type: "sticker",
+    name: "Sticker",
+    weight: 50
+  },
+  {
+    type: "color",
+    name: "Text Color",
+    weight: 10
+  },
+  {
+    type: "theme",
+    name: "Theme",
+    weight: 5
+  }
+];
+
+const DEFAULT_ITEMS = COLLECTIONS.flatMap(
+  collection => TYPES.map(type => ({
+
+    id: collection.id + "_" + type.type,
+
+    rewardId: collection.id,
+
+    collection: collection.name,
+
+    name: collection.name + " " + type.name,
+
+    type: type.type,
+
+    weight: type.weight,
+
+    owned: false
+
+  }))
+);
+
+let items = DEFAULT_ITEMS;
+
+let balance = 0;
+
+let loaded = false;
+let busy = false;
+let loading = false;
+
+let rotation = 0;
+
+
+// ESCAPE HTML
+
+function escapeHTML(value) {
+
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+}
+
+
+// ICONS
+
+function getIcon(type) {
+
+  const start = `
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="white"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+  `;
+
+  if (type === "sticker") {
+
+    return start + `
+      <path d="M12 3a9 9 0 1 0 0 18h1
+      l8-8v-1a9 9 0 0 0-9-9Z"/>
+      <path d="M13 21v-5a3 3 0 0 1 3-3h5"/>
+      <path d="M8 10h.01M15 10h.01"/>
+      <path d="M8 14q3 3 6 0"/>
+      </svg>
+    `;
+
+  }
+
+  if (type === "color") {
+
+    return start + `
+      <path d="M4 20 12 4l8 16"/>
+      <path d="M7 14h10"/>
+      </svg>
+    `;
+
+  }
+
+  return start + `
+    <rect x="3" y="3" width="18" height="18" rx="4"/>
+    <path d="M3 9h18M10 9v12"/>
+    </svg>
+  `;
+
+}
+
+
+// COLLECTION COLORS
+
+function getCollection(item) {
+
+  return COLLECTIONS.find(
+    collection =>
+      collection.id === Number(item.rewardId)
+  ) || COLLECTIONS[0];
+
+}
+
+function getGradient(item) {
+
+  const collection = getCollection(item);
+
+  return `linear-gradient(
+    135deg,
+    ${collection.colors[0]},
+    ${collection.colors[1]}
+  )`;
+
+}
+
+
+// API
+
+async function apiRequest(action) {
+
+  const options = {
+    cache: "no-store"
+  };
+
+  const url = new URL(REWARDS_API);
+
+  if (action === "getRewards") {
+
+    url.searchParams.set(
+      "action",
+      action
+    );
+
+  } else {
+
+    options.method = "POST";
+
+    options.body = new URLSearchParams({
+      action
+    });
+
+  }
+
+  const response = await fetch(
+    url.toString(),
+    options
+  );
+
+  if (!response.ok) {
+
+    throw new Error(
+      "Rewards server unavailable."
+    );
+
+  }
+
+  const data = await response.json();
+
+  if (!data.success) {
+
+    throw new Error(
+      data.error || "Something went wrong."
+    );
+
+  }
+
+  return data;
+
+}
+
+
+// STATUS
+
+function setStatus(message) {
+
+  document.getElementById(
+    "status"
+  ).textContent = message || "";
+
+}
+
+
+// BALANCE
+
+function updateBalance(value) {
+
+  balance = Number(value) || 0;
+
+  document.getElementById(
+    "balance"
+  ).textContent = balance.toLocaleString();
+
+}
+
+
+// DRAW WHEEL
+
+function drawWheel() {
+
+  const wheel =
+    document.getElementById("wheel");
+
+  const center = 200;
+  const radius = 193;
+
+  const step = 360 / items.length;
+
+  let html = "";
+
+  items.forEach((item, index) => {
+
+    const start =
+      -90 + index * step;
+
+    const end =
+      start + step;
+
+    const middle =
+      start + step / 2;
+
+    const a = start * Math.PI / 180;
+    const b = end * Math.PI / 180;
+    const m = middle * Math.PI / 180;
+
+    const x1 =
+      center + radius * Math.cos(a);
+
+    const y1 =
+      center + radius * Math.sin(a);
+
+    const x2 =
+      center + radius * Math.cos(b);
+
+    const y2 =
+      center + radius * Math.sin(b);
+
+    const collection =
+      getCollection(item);
+
+    const gradientId =
+      "wheel-gradient-" + index;
+
+    html += `
+      <defs>
+        <linearGradient
+          id="${gradientId}"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="100%"
+        >
+          <stop
+            offset="0%"
+            stop-color="${collection.colors[0]}"
+          />
+          <stop
+            offset="100%"
+            stop-color="${collection.colors[1]}"
+          />
+        </linearGradient>
+      </defs>
+    `;
+
+    html += `
+      <path
+        d="M ${center} ${center}
+        L ${x1} ${y1}
+        A ${radius} ${radius} 0 0 1
+        ${x2} ${y2} Z"
+        fill="url(#${gradientId})"
+        stroke="rgba(255,255,255,.65)"
+        stroke-width="1.2"
+        opacity="${item.owned ? .35 : 1}"
+      />
+    `;
+
+    const labelX =
+      center + 129 * Math.cos(m);
+
+    const labelY =
+      center + 129 * Math.sin(m);
+
+    let labelRotation = middle;
+
+    const normalized =
+      ((middle % 360) + 360) % 360;
+
+    if (
+      normalized > 90 &&
+      normalized < 270
+    ) {
+
+      labelRotation += 180;
+
+    }
+
+    const typeName =
+      item.type === "sticker"
+        ? "Sticker"
+        : item.type === "color"
+          ? "Text Color"
+          : "Theme";
+
+    html += `
+      <g transform="
+        translate(${labelX},${labelY})
+        rotate(${labelRotation})
+      ">
+
+        <text
+          text-anchor="middle"
+          y="-4"
+          fill="white"
+          font-size="11"
+          font-weight="750"
+        >${escapeHTML(item.collection)}</text>
+
+        <text
+          text-anchor="middle"
+          y="10"
+          fill="white"
+          font-size="10"
+        >${item.owned ? "Owned ✓" : typeName}</text>
+
+      </g>
+    `;
+
+  });
+
+  html += `
+    <circle
+      cx="200"
+      cy="200"
+      r="194"
+      fill="none"
+      stroke="rgba(255,255,255,.85)"
+      stroke-width="3"
+    />
+  `;
+
+  wheel.innerHTML = html;
+
+}
+
+
+// SPIN BUTTON
+
+function updateSpinButton() {
+
+  const button =
+    document.getElementById("spinButton");
+
+  button.disabled =
+    busy ||
+    loading ||
+    !loaded ||
+    document.getElementById("overlay")
+      .classList.contains("visible");
+
+  if (busy) {
+
+    button.textContent = "Spinning...";
+
+  } else if (loading) {
+
+    button.textContent = "Loading...";
+
+  } else if (!loaded) {
+
+    button.textContent = "Unavailable";
+
+  } else {
+
+    button.textContent = "Click to spin (❄️100)";
+
+  }
+
+}
+
+
+// REWARD CHANCES
+
+function renderOdds() {
+
+  const available = items.filter(
+    item => !item.owned
+  );
+
+  const totalWeight = available.reduce(
+    (sum, item) =>
+      sum + Number(item.weight || 0),
+    0
+  );
+
+  const html = TYPES.map(type => {
+
+    const weight = available
+      .filter(item => item.type === type.type)
+      .reduce(
+        (sum, item) =>
+          sum + Number(item.weight || 0),
+        0
+      );
+
+    const probability =
+      totalWeight
+        ? weight / totalWeight * 100
+        : 0;
+
+    const name =
+      type.type === "sticker"
+        ? "Stickers"
+        : type.type === "color"
+          ? "Text Colors"
+          : "Themes";
+
+    return `
+      <div class="odds-row">
+
+        <div class="odds-name">
+          ${name}
+        </div>
+
+        <div class="odds-track">
+
+          <div
+            class="odds-fill"
+            style="width:${probability}%"
+          ></div>
+
+        </div>
+
+        <div class="odds-value">
+          ${probability.toFixed(2)}%
+        </div>
+
+      </div>
+    `;
+
+  }).join("");
+
+  document.getElementById(
+    "oddsContent"
+  ).innerHTML = html;
+
+}
+
+
+// LOAD REWARDS
+
+async function loadRewards() {
+
+  if (loading || busy) return;
+
+  loading = true;
+
+  document.getElementById(
+    "refreshButton"
+  ).disabled = true;
+
+  updateSpinButton();
+
+  setStatus("Loading rewards...");
+
+  try {
+
+    const data = await apiRequest(
+      "getRewards"
+    );
+
+    if (!Array.isArray(data.items)) {
+
+      throw new Error(
+        "Invalid rewards data."
+      );
+
+    }
+
+    items = DEFAULT_ITEMS.map(original => {
+
+      const serverItem = data.items.find(
+        item => item.id === original.id
+      );
+
+      return {
+        ...original,
+        ...serverItem
+      };
+
+    });
+
+    updateBalance(data.balance);
+
+    loaded = true;
+
+    drawWheel();
+
+    renderOdds();
+
+    setStatus("");
+
+  } catch (error) {
+
+    loaded = false;
+
+    setStatus(error.message);
+
+    console.error(error);
+
+  } finally {
+
+    loading = false;
+
+    document.getElementById(
+      "refreshButton"
+    ).disabled = false;
+
+    updateSpinButton();
+
+  }
+
+}
+
+
+// SPIN WHEEL
+
+async function spinWheel() {
+
+  if (
+    busy ||
+    loading ||
+    !loaded ||
+    document.getElementById("overlay")
+      .classList.contains("visible")
+  ) return;
+
+  busy = true;
+
+  updateSpinButton();
+
+  document.getElementById(
+    "refreshButton"
+  ).disabled = true;
+
+  setStatus("Loading your reward...");
+
+  try {
+
+    const data = await apiRequest(
+      "spin"
+    );
+
+    const reward = data.reward;
+
+    if (!reward) {
+
+      throw new Error(
+        "The server did not return a reward."
+      );
+
+    }
+
+    updateBalance(data.balance);
+
+    const index = items.findIndex(
+      item => item.id === reward.id
+    );
+
+    if (index !== -1) {
+
+      const segment =
+        360 / items.length;
+
+      const targetAngle =
+        (
+          360 -
+          (index * segment + segment / 2)
+        ) % 360;
+
+      const currentAngle =
+        ((rotation % 360) + 360) % 360;
+
+      const difference =
+        (
+          targetAngle -
+          currentAngle +
+          360
+        ) % 360;
+
+      rotation += 360 + difference;
+
+      document.getElementById(
+        "wheel"
+      ).style.transform =
+        `rotate(${rotation}deg)`;
+
+      setStatus("");
+
+      await new Promise(resolve => {
+        setTimeout(resolve, 4200);
+      });
+
+    }
+
+    // UPDATE OWNERSHIP
+
+    if (reward.type !== "sticker") {
+
+      items = items.map(item => ({
+
+        ...item,
+
+        owned:
+          item.id === reward.id
+            ? true
+            : item.owned
+
+      }));
+
+    }
+
+    drawWheel();
+
+    renderOdds();
+
+    showReward(reward);
+
+  } catch (error) {
+
+    setStatus(
+      error.message +
+      " Refresh to check your inventory."
+    );
+
+    loaded = false;
+
+    console.error(error);
+
+  } finally {
+
+    busy = false;
+
+    document.getElementById(
+      "refreshButton"
+    ).disabled = false;
+
+    updateSpinButton();
+
+  }
+
+}
+
+
+// REWARD POPUP
+
+function showReward(item) {
+
+  const preview =
+    document.getElementById("popupPreview");
+
+  preview.style.background =
+    getGradient(item);
+
+  preview.innerHTML =
+    getIcon(item.type);
+
+  document.getElementById(
+    "popupName"
+  ).textContent = item.name;
+
+  document.getElementById(
+    "popupDescription"
+  ).textContent =
+    item.type === "sticker"
+      ? "Added to your sticker inventory."
+      : "Added to your unlocked rewards.";
+
+  document.getElementById(
+    "overlay"
+  ).classList.add("visible");
+
+}
+
+
+// CLOSE POPUP
+
+function closePopup() {
+
+  document.getElementById(
+    "overlay"
+  ).classList.remove("visible");
+
+  updateSpinButton();
+
+}
+
+
+// REFRESH WHEN REOPENED
+
+document.addEventListener(
+  "visibilitychange",
+  () => {
+
+    if (
+      !document.hidden &&
+      !busy &&
+      !loading
+    ) {
+
+      loadRewards();
+
+    }
+
+  }
+);
+
+
+// INITIAL LOAD
+
+drawWheel();
+
+renderOdds();
+
+loadRewards();
+
+</script>
+
+</body>
+</html>
