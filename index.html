@@ -986,30 +986,12 @@ function updateSpinButton() {
 
 function renderOdds() {
 
-  const available = items.filter(
-    item => !item.owned
-  );
-
-  const totalWeight = available.reduce(
-    (sum, item) =>
-      sum + Number(item.weight || 0),
-    0
-  );
-
   const html = TYPES.map(type => {
 
-    const weight = available
-      .filter(item => item.type === type.type)
-      .reduce(
-        (sum, item) =>
-          sum + Number(item.weight || 0),
-        0
-      );
-
-    const probability =
-      totalWeight
-        ? weight / totalWeight * 100
-        : 0;
+    // Sum up the server-calculated probabilities for all unowned items in this type
+    const probability = items
+      .filter(item => item.type === type.type && !item.owned)
+      .reduce((sum, item) => sum + (item.probability || 0), 0) * 100;
 
     const name =
       type.type === "sticker"
@@ -1048,8 +1030,6 @@ function renderOdds() {
   ).innerHTML = html;
 
 }
-
-
 // LOAD REWARDS
 
 async function loadRewards() {
